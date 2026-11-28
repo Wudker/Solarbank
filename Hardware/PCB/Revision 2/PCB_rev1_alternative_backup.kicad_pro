@@ -504,7 +504,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "Power_bank_PCB.kicad_pro",
+    "filename": "PCB_rev1_alternative_backup.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -712,7 +712,7 @@
         "uuid": "88f10dd7-9e09-4e00-9a4e-d9b8f571df2f"
       }
     ],
-    "used_designators": "#PWR72,#PWR74",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
