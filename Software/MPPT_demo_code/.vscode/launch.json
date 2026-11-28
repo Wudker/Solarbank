@@ -1,0 +1,18 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Solarbank DEMO - ST-Link",
+      "type": "stlinkgdbtarget",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runEntry": "main",
+      "imagesAndSymbols": [
+        {
+          "imageFileName": "${workspaceFolder}/build/Debug/Solar_bank.elf"
+        }
+      ]
+    }
+  ]
+}

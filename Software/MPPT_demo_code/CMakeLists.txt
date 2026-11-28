@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/INA219.c
     Core/Src/mcp401x.c
+    Core/Src/mppt_demo.c
 )
 
 # Add include paths

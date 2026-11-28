@@ -2,6 +2,7 @@
 #include "stm32u031xx.h"
 #include "INA219.h"
 #include "mcp401x.h"
+#include "mppt_demo.h"
 
 // Wartosci orientacyjne. Nalezy je sprawdzic na prawdziwym panelu.
 #define PANEL_MIN_VOLTAGE_MV           3000U
@@ -65,6 +66,15 @@ int main(void)
   // Panel domyslnie odlaczony (PA3=1 oznacza DISABLE).
   set_panel(false);
 
+#if MPPT_DEMO_ENABLED
+  /* Demo replaces only the application loop; all CubeMX init stays intact. */
+  startup_sequence();
+  MPPT_Demo_Init();
+  while (1)
+  {
+    MPPT_Demo_Task();
+  }
+#else
   if (Set_Resistance_I2C(MPPT_START_RESISTANCE_OHM) != HAL_OK)
   {
     Error_Handler();
@@ -96,6 +106,7 @@ int main(void)
       update_charging_control();
     }
   }
+#endif
 }
 
 static void set_panel(bool enable)
