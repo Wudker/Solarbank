@@ -1,0 +1,28 @@
+Open On-Chip Debugger 0.12.0+dev-00669-g404a3c4b6 (2026-10-09-13:47) [https://github.com/STMicroelectronics/OpenOCD]
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+dapdirect_swd
+adapter speed: 1000 kHz
+Info : connected to stlink-server
+Info : stlink-server API v3, version 2.1.1
+Info : STLINK V2J37S7 (API v2) VID:PID 0483:3748
+Info : Target voltage: 3.245070
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : Unable to match requested speed 1000 kHz, using 950 kHz
+Info : clock speed 950 kHz
+Info : stlink_dap_op_connect(connect)
+Info : SWD DPIDR 0x6ba02477
+Info : [stm32u0.cpu] Cortex-M0+ r0p1 processor detected
+Info : [stm32u0.cpu] target has 4 breakpoints, 2 watchpoints
+Info : [stm32u0.cpu] Examination succeed
+Info : gdb port disabled
+[stm32u0.cpu] halted due to breakpoint, current mode: Thread 
+xPSR: 0xf1000000 pc: 0x080049b4 msp: 0x20002000
+Info : rtt: Searching for control block 'SEGGER RTT'
+Info : rtt: Control block found at 0x2000000c
+Info : Listening on port 9090 for rtt connections
+Info : tcl server disabled
+Info : telnet server disabled
+Info : accepting 'rtt' connection on tcp/9090
+Info : dropped 'rtt' c

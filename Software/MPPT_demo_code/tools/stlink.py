@@ -92,6 +92,18 @@ def connection(args, folder):
 
     exe = openocd_path(args.openocd)
     scripts = args.scripts
+
+    if not scripts and os.environ.get("OPENOCD_SCRIPTS"):
+        scripts = Path(os.environ["OPENOCD_SCRIPTS"])
+
+    if not scripts:
+        for parent in exe.parents:
+            if parent.name == "plugins":
+                cfg = latest(parent.rglob("stm32u0x.cfg"))
+                if cfg:
+                    scripts = cfg.parent.parent
+                    break
+
     if not scripts:
         for base in (exe.parent.parent, exe.parent.parent.parent):
             for suffix in ("st_scripts", "share/openocd/scripts", "scripts"):
@@ -101,6 +113,12 @@ def connection(args, folder):
                     break
             if scripts:
                 break
+
+    if not scripts or not (scripts / "target/stm32u0x.cfg").is_file():
+        raise RuntimeError("Nie znaleziono konfiguracji STM32U0.")
+
+    print(f"OpenOCD: {exe}")
+    print(f"Konfiguracja: {scripts}")
 
     elf = build()
     cmd = [str(exe)]
@@ -120,7 +138,7 @@ def connection(args, folder):
     cmd += ["-c", "transport select dapdirect_swd", "-f", "target/stm32u0x.cfg",
             "-c", "adapter speed 1000", "-c", "init", "-c", "reset halt",
             "-c", f"if {{[catch {{verify_image {elf}}}]}} {{program {elf} verify}}",
-            "-c", "reset run", "-c", "sleep 1000", "-c", "rtt setup 0x20000000 0x2000",
+            "-c", "reset run", "-c", "sleep 1000", "-c", 'rtt setup 0x20000000 0x2000 "SEGGER RTT"',
             "-c", "rtt start", "-c", f"rtt server start {args.port} 0"]
     log = folder / "openocd.log"
     print("ST-Link sprawdza firmware i w razie potrzeby programuje STM32.")
